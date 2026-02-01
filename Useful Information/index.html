@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<head>
+<title>My WebSites</title>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+html {
+    color-scheme: dark;
+}
+.header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: calc(100% - 10rem);
+    margin: 0rem 5rem;
+    height: 10rem;
+}
+
+.nav-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.menu-icon {
+    width: 3rem;
+    height: 3rem;
+    position: relative;
+    cursor: pointer;
+}
+
+.menu-icon-line {
+    position: relative;
+    height: 0.2rem;
+    background-color: #fff;
+    border-radius: 0.1rem;
+    transition: transform 0.4s ease, width 0.4s ease,
+    opacity 0.4s ease;
+}
+
+.menu-icon-line-left {
+    top: 0;
+    left: 0;
+    width: 1.45rem;
+}
+
+.menu-icon-line:nth-child(2) {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 3rem;
+}
+
+.menu-icon-line-right {
+    bottom: 0;
+    right: 0;
+    width: 1.45rem;
+}
+
+.menu-icon-line-left,
+.menu-icon-line-right,
+.menu-icon-line:nth-child(2) {
+    position: absolute;
+}
+
+ .menu-icon:hover .menu-icon-line-left, .menu-icon:hover .menu-icon-line-right {
+    width: 3rem;
+ }
+
+ body.nav-active .menu-icon-line-left {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 3rem;
+ }
+
+ body.nav-active .menu-icon-line:nth-child(2) {
+    opacity: 0;
+ }
+
+body.nav-active .menu-icon-line-right {
+    top: 50%;
+    left:50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    width: 3rem;
+}
+
+.nav {
+    position: fixed;
+    z-index: 99;
+}
+
+.nav::before,
+.nav::after {
+    content: '';
+    position: fixed;
+    top: 2rem;
+    right: 5rem;
+    width: 0;
+    height: 0;
+    background-color: rgba(20,21,26, .6);
+    border-bottom-left-radius: 200%;
+    z-index: -1;
+    transition: width 0.6s cubic-bezier(0.77, 0, 0.175, 1), height 0.6s cubic-bezier(0.77, 0, 0.175, 1), border-radius 0.8s linear;
+}
+
+.nav::after {
+    background-color: #09090c;
+    background-image: radial-gradient(circle, rgba(129, 103, 169, 0.2) 0.1rem, transparent 0.1rem);
+    background-size: 2rem 2rem;
+    box-shadow: -0.6rem 0.7rem 2.8rem 0 rgba(16,16,16,.3);
+    transition-delay: 0s;
+}
+
+.nav::before {
+    transition-delay: 0.2s;
+}
+
+.nav-content {
+    position: fixed;
+    visibility: hidden;
+    top: 9rem;
+    right: 5rem;
+    width: 28rem;
+    text-align: right;
+}
+
+.nav-list {
+    position: relative;
+    z-index: 2;
+}
+
+.nav-list-item {
+    position: relative;
+    display: block;
+    opacity: 0;
+    margin: 0.5rem 0.7rem;
+    font-size: 2.2rem;
+    line-height: 1.2;
+    letter-spacing: 0.2rem;
+    text-align: right;
+    overflow: hidden;
+    transform: translateX(3rem);
+    transition: opacity 0.2s ease , transform 0.2s ease;
+    transition-delay: 0.8s;
+}
+
+.nav-list-item a {
+    position: relative;
+    display: inline-block;
+    padding: 0.5rem 4rem 0.5rem 0rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s linear;
+}
+
+.nav-list-item a::after {
+     content: '';
+     position: absolute;
+     top: 50%;
+     right: 0;
+     width: 0.5rem;
+     height: 0;
+     opacity: 0;
+     background-color: #1888d8;
+     transition: all 0.2s linear;
+}
+
+.nav-list-item a:hover {
+     color: rgba(255, 255, 255, 1);
+}
+
+.nav-list-item a:hover::after {
+    top: 0;
+    height: 100%;
+    opacity: 1;
+}
+
+body.nav-active  .nav-content, body.nav-active .nav {
+    visibility: visible;
+}
+
+body.nav-active .nav::before, body.nav-active .nav::after {
+    width: 25rem;
+    height: 35rem;
+    border-radius: 1.5rem;
+}
+
+body.nav-active .nav::after {
+    transition-delay: 0.1s;
+}
+
+body.nav-active .nav::before  {
+    transition-delay: 0s;
+}
+
+body.nav-active .nav-list-item {
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+
+
+</style>
+</head>
+
+
+<body>
+
+<header class="header">
+  <div class="header-wrapper">
+    <div class="nav-wrap">
+      <div class="menu-icon">
+        <span class="menu-icon-line menu-icon-line-left"></span>
+        <span class="menu-icon-line"></span>
+        <span class="menu-icon-line menu-icon-line-right"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="nav">
+  <div class="nav-content">
+    <ul class="nav-list">
+      <li class="nav-list-item"><a href="https://1010goshann.github.io/.../">Weather</a></li>
+      <li class="nav-list-item"><a href="https://1010goshann.github.io/Good-luck/">First Game</a></li>
+      <li class="nav-list-item"><a href="https://1010goshann.github.io/Dazzling-fight/">Second Game</a></li>
+      <li class="nav-list-item"><a href="https://1010goshann.github.io/Wow-/">Weight loss</a></li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const app = () => {
+    const body = document.querySelector('body');
+    const menu = document.querySelector('.menu-icon');
+
+    menu.addEventListener('click', () => {
+        body.classList.toggle('nav-active');
+    });
+};
+
+app();
+</script>
+
+</body>
+</html>
